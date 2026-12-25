@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Lærespil</title>
+<meta name="theme-color" content="#1a2463">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--night:#1a2463;--ink:#1b1d45;--paper:#fff3e2}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{background:var(--night);color:var(--paper);font:18px/1.4 Andika,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+main{min-height:100vh;min-height:100dvh;max-width:1000px;margin:auto;display:flex;flex-direction:column;gap:14px;
+  padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1{font:400 clamp(30px,9vw,46px)/1.05 "Bagel Fat One",sans-serif;margin:4px 0 2px}
+.games{flex:1;display:grid;gap:14px;grid-auto-rows:1fr}
+@media(orientation:landscape){.games{grid-template-columns:repeat(3,1fr)}.games .game svg{height:58%}}
+.game{position:relative;overflow:hidden;min-height:140px;border-radius:26px;border:3px solid var(--ink);box-shadow:0 6px 0 rgba(8,12,48,.6);color:var(--ink);text-decoration:none;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between}
+.game:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(8,12,48,.6)}
+.game b{font:900 clamp(23px,6.6vw,31px)/1.08 Grandstander,sans-serif;max-width:7.5em;position:relative;z-index:1}
+.game span{align-self:flex-start;background:#fff;border:2.5px solid var(--ink);border-radius:99px;padding:2px 13px;font-weight:700;font-size:16px;position:relative;z-index:1}
+.game svg{position:absolute;right:8px;bottom:6px;height:88%;width:auto;max-width:48%}
+.g1{background:#ffc22e}.g2{background:#8fd0f7}.g3{background:#6fd3b8}
+a:focus-visible,button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+button{font:700 17px/1.2 Andika,sans-serif;min-height:48px;padding:10px 18px;border-radius:99px;border:2.5px solid var(--ink);background:#ffc22e;color:var(--ink);cursor:pointer}
+button.alt{background:#fff}
+#grown{align-self:flex-end;background:transparent;color:var(--paper);border-color:rgba(255,243,226,.5);touch-action:none;position:relative;overflow:hidden}
+#grown i{position:absolute;left:0;bottom:0;height:5px;width:0;background:#ffc22e}
+#grown.hold i{width:100%;transition:width 1.2s linear}
+#panel{position:fixed;inset:0;z-index:9;background:var(--paper);color:var(--ink);overflow:auto;user-select:text;-webkit-user-select:text}
+#panel>div{max-width:620px;margin:auto;display:grid;gap:14px;padding:max(20px,env(safe-area-inset-top)) 20px 30px}
+#panel h2{font:400 30px/1.1 "Bagel Fat One",sans-serif;margin:0}
+#panel h3{font-size:20px;margin:10px 0 0}#panel p{margin:0}
+#panel .row{display:flex;gap:10px;flex-wrap:wrap}
+#msg{padding:14px 16px;border-radius:16px;background:#fff;border:2.5px solid var(--ink)}
+#msg ul{margin:6px 0 12px;padding-left:22px}
+</style>
+</head>
+<body>
+<main>
+  <h1 data-t="title"></h1>
+  <nav class="games">
+    <a class="game g1" href="bip.html"><b data-t="bip"></b><span id="s-bip"></span>
+      <svg viewBox="0 0 100 110" aria-hidden="true"><line x1="50" y1="26" x2="50" y2="10" stroke="#1b1d45" stroke-width="3"/><path d="M50 1l2.6 5.3 5.8.8-4.2 4 1 5.8L50 14.2l-5.2 2.7 1-5.8-4.2-4 5.8-.8z" fill="#fff" stroke="#1b1d45" stroke-width="1.2"/><path d="M20 58 L8 38M80 58 L92 38" stroke="#c22d5a" stroke-width="7" stroke-linecap="round"/><ellipse cx="38" cy="100" rx="9" ry="5" fill="#c22d5a"/><ellipse cx="62" cy="100" rx="9" ry="5" fill="#c22d5a"/><circle cx="50" cy="60" r="35" fill="#ff4d80"/><circle cx="50" cy="52" r="14.5" fill="#fff" stroke="#1b1d45" stroke-width="2.4"/><circle cx="50" cy="53" r="6.4" fill="#1b1d45"/><circle cx="52.4" cy="50.4" r="2.1" fill="#fff"/><path d="M38 72Q50 86 62 72Z" fill="#1b1d45"/></svg></a>
+    <a class="game g2" href="klokkelegen.html"><b data-t="klokkelegen"></b><span id="s-klokkelegen"></span>
+      <svg viewBox="-60 -60 120 120" aria-hidden="true"><circle r="54" fill="#fff" stroke="#1d2240" stroke-width="6"/><path d="M0-46V-38M46 0H38M0 46V38M-46 0H-38M23-40L19-33M40-23L33-19M40 23L33 19M23 40L19 33M-23 40L-19 33M-40 23L-33 19M-40-23L-33-19M-23-40L-19-33" stroke="#1d2240" stroke-width="4" stroke-linecap="round"/><path d="M0 0L22 13" stroke="#e5402f" stroke-width="9" stroke-linecap="round"/><path d="M0 0V-34" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/><circle r="6" fill="#1d2240"/></svg></a>
+    <a class="game g3" href="odysseus.html"><b data-t="odysseus"></b><span id="s-odysseus"></span>
+      <svg viewBox="0 0 100 80" aria-hidden="true"><path d="M50 6V52M22 58L14 70M34 60L28 71M46 60L42 71M58 60L56 71" stroke="#13283d" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M27 13Q50 7 73 13L71 44Q50 38 29 44Z" fill="#fff" stroke="#13283d" stroke-width="2.5"/><path d="M28 24Q50 18 72 24L71 31Q50 25 28.7 31Z" fill="#c44b3d"/><path d="M5 48H95Q90 66 70 66H30Q10 66 5 48Z" fill="#9b6337" stroke="#13283d" stroke-width="2.5"/><circle cx="82" cy="55" r="4.4" fill="#fff"/><circle cx="83" cy="55" r="2.2" fill="#13283d"/></svg></a>
+  </nav>
+  <button id="grown" type="button"><span data-t="grown"></span><i></i></button>
+</main>
+<section id="panel" hidden aria-labelledby="ph"><div>
+  <h2 id="ph" data-t="ph"></h2>
+  <div id="msg" role="status" hidden></div>
+  <h3 data-t="loadH"></h3><p data-t="loadP"></p>
+  <div class="row"><button id="load" type="button" data-t="loadB"></button></div>
+  <input id="file" type="file" hidden>
+  <h3 data-t="saveH"></h3><p data-t="saveP"></p>
+  <div class="row"><button id="save" type="button" data-t="saveB"></button></div>
+  <h3 data-t="noteH"></h3><p data-t="noteP"></p>
+  <div class="row"><button id="close" class="alt" type="button" data-t="close"></button></div>
+</div></section>
+<script>
+'use strict';
+const KEYS = { bip: 'bip-number-voyage-v1', klokkelegen: 'klokkelegen-v1', odysseus: 'odyssey-home-v2' };
+const da = {
+  title: 'Hvad vil du lege?', bip: 'Bips Talrejse', klokkelegen: 'Klokkelegen', odysseus: 'Odysseus’ lange rejse',
+  grown: 'For voksne', hold: 'Hold inde', ph: 'For voksne', loadH: 'Hent fremskridt', loadP: 'Vælg en fremskridtsfil, som du har gemt på telefonen.', loadB: 'Vælg fil',
+  saveH: 'Gem en sikkerhedskopi', saveP: 'Gemmer fremskridt fra alle tre spil i én fil. Filen indeholder barnets navn, så læg den ikke på hjemmesiden.', saveB: 'Gem kopi',
+  noteH: 'Godt at vide', noteP: 'Fremskridt gemmes kun på denne telefon. Det forsvinder, hvis browserens data slettes.', close: 'Tilbage til spillene',
+  play: 'Spil', stars: n => n + (n === 1 ? ' stjerne' : ' stjerner'), done: n => n + (n === 1 ? ' opgave klaret' : ' opgaver klaret'),
+  found: 'Filen indeholder:', replaces: 'Det erstatter det fremskridt, der allerede er på telefonen i de spil.', use: 'Hent det', cancel: 'Annuller',
+  ok: 'Fremskridtet er hentet.', bad: 'Filen kunne ikke læses som en fremskridtsfil. Intet er ændret.', full: 'Der var ikke plads til at gemme. Intet er ændret.', saved: 'Kopien er sendt til telefonens Overførsler.', none: 'Der er ikke noget fremskridt at gemme endnu.'
+};
+const en = {
+  title: 'What shall we play?', bip: 'Bip’s Number Voyage', klokkelegen: 'Klokkelegen', odysseus: 'Odysseus’s Long Way Home',
+  grown: 'Grown-ups', hold: 'Press and hold', ph: 'Grown-ups', loadH: 'Load progress', loadP: 'Choose a progress file saved on this phone.', loadB: 'Choose file',
+  saveH: 'Save a backup', saveP: 'Saves progress from all three games in one file. It contains the child’s name, so don’t put it on the website.', saveB: 'Save backup',
+  noteH: 'Good to know', noteP: 'Progress is kept only on this phone. It is lost if the browser’s data is cleared.', close: 'Back to the games',
+  play: 'Play', stars: n => n + (n === 1 ? ' star' : ' stars'), done: n => n + (n === 1 ? ' challenge done' : ' challenges done'),
+  found: 'This file contains:', replaces: 'It replaces the progress already on this phone in those games.', use: 'Load it', cancel: 'Cancel',
+  ok: 'The progress is loaded.', bad: 'That could not be read as a progress file. Nothing was changed.', full: 'There was no room to save it. Nothing was changed.', saved: 'The backup was sent to the phone’s Downloads.', none: 'There is no progress to save yet.'
+};
+const t = /^da/i.test(navigator.language) ? da : en;
+document.documentElement.lang = t === da ? 'da' : 'en';
+const $ = id => document.getElementById(id);
+document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t[e.dataset.t]; });
+
+const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+const valid = {
+  bip: d => isObj(d) && isObj(d.profiles),
+  klokkelegen: d => isObj(d) && isObj(d.index) && Array.isArray(d.index.profiles) && isObj(d.prof),
+  odysseus: d => isObj(d) && isObj(d.done)
+};
+function read(app) { try { const d = JSON.parse(localStorage.getItem(KEYS[app])); return valid[app](d) ? d : null; } catch (e) { return null; } }
+const sum = a => a.reduce((x, y) => x + (+y || 0), 0);
+// One line per player: name (if any) and what they have earned
+function players(app, d) {
+  if (app === 'bip') return Object.values(d.profiles).map(p => ({ name: p.name, n: sum(Object.values(p.stars || {})), txt: t.stars }));
+  if (app === 'klokkelegen') return d.index.profiles.map(p => ({ name: p.name, n: sum(Object.values((d.prof[p.id] || {}).levels || {}).map(l => l.stars)), txt: t.stars }));
+  return [{ name: d.name, n: Object.keys(d.done).length, txt: t.done }];
+}
+function refresh() {
+  for (const app of Object.keys(KEYS)) {
+    const d = read(app), n = d ? sum(players(app, d).map(p => p.n)) : 0;
+    $('s-' + app).textContent = n ? (app === 'odysseus' ? t.done(n) : t.stars(n)) : t.play;
+  }
+}
+refresh();
+addEventListener('pageshow', refresh);
+
+/* grown-ups: press and hold */
+let timer = null;
+const g = $('grown'), label = g.querySelector('span');
+const openPanel = () => { $('msg').hidden = true; $('panel').hidden = false; };
+const stop = () => { if (!timer) return; clearTimeout(timer); timer = null; g.classList.remove('hold'); label.textContent = t.hold; setTimeout(() => { label.textContent = t.grown; }, 1500); };
+g.addEventListener('pointerdown', () => { g.classList.add('hold'); timer = setTimeout(() => { timer = null; g.classList.remove('hold'); openPanel(); }, 1200); });
+['pointerup', 'pointerleave', 'pointercancel'].forEach(e => g.addEventListener(e, stop));
+g.addEventListener('contextmenu', e => e.preventDefault());
+g.addEventListener('keydown', e => { if (e.key === 'Enter') openPanel(); });
+$('close').onclick = () => { $('panel').hidden = true; refresh(); };
+
+function show(...nodes) { $('msg').replaceChildren(...nodes); $('msg').hidden = false; $('panel').scrollTop = 0; }
+const el = (tag, txt) => { const e = document.createElement(tag); if (txt != null) e.textContent = txt; return e; };
+
+$('load').onclick = () => { $('file').value = ''; $('file').click(); };
+$('file').onchange = async () => {
+  const f = $('file').files[0]; if (!f) return;
+  let apps;
+  try {
+    const j = JSON.parse(await f.text());
+    if (j.format !== 'laerespil-progress' || !isObj(j.apps)) throw 0;
+    apps = Object.keys(KEYS).filter(a => j.apps[a] !== undefined);
+    if (!apps.length || !apps.every(a => valid[a](j.apps[a]))) throw 0;
+    apps = apps.map(a => [a, j.apps[a]]);
+  } catch (e) { show(el('p', t.bad)); return; }
+  const ul = el('ul');
+  for (const [a, d] of apps) for (const p of players(a, d)) ul.append(el('li', t[a] + ': ' + (p.name ? p.name + ', ' : '') + p.txt(p.n)));
+  const row = el('div'); row.className = 'row';
+  const yes = el('button', t.use), no = el('button', t.cancel); no.className = 'alt';
+  no.onclick = () => { $('msg').hidden = true; };
+  yes.onclick = () => {
+    const old = apps.map(([a]) => [a, localStorage.getItem(KEYS[a])]);
+    try { for (const [a, d] of apps) localStorage.setItem(KEYS[a], JSON.stringify(d)); }
+    catch (e) { for (const [a, v] of old) { if (v === null) localStorage.removeItem(KEYS[a]); else localStorage.setItem(KEYS[a], v); } show(el('p', t.full)); return; }
+    refresh(); show(el('p', t.ok));
+  };
+  row.append(yes, no);
+  show(el('b', t.found), ul, ...(apps.some(([a]) => read(a)) ? [el('p', t.replaces)] : []), row);
+};
+$('save').onclick = () => {
+  const apps = {};
+  for (const a of Object.keys(KEYS)) { const d = read(a); if (d) apps[a] = d; }
+  if (!Object.keys(apps).length) { show(el('p', t.none)); return; }
+  const d = new Date(), day = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+  const a = el('a'); a.download = 'laerespil-' + day + '.json';
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ format: 'laerespil-progress', version: 1, saved: d.toISOString(), apps })], { type: 'application/json' }));
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  show(el('p', t.saved));
+};
+</script>
+<script src="phone.js"></script>
+</body>
+</html>
